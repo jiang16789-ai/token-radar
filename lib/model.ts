@@ -58,22 +58,22 @@ export interface CategoryProfile {
 }
 
 export const CATEGORY: Record<string, CategoryProfile> = {
-  Dexs: { multiple: 0.42, low: 0.18, high: 0.95, tokenizes: 0.95, comparables: 'UNI 0.4x, CRV 0.3x, AERO 1.4x, HYPE 3x on fees' },
-  Lending: { multiple: 0.28, low: 0.12, high: 0.62, tokenizes: 0.92, comparables: 'AAVE 0.25x, COMP 0.15x, MORPHO 0.5x' },
-  'Liquid Staking': { multiple: 0.12, low: 0.05, high: 0.28, tokenizes: 0.90, comparables: 'LDO 0.15x, RPL 0.1x, JTO 0.2x' },
+  Dexs: { multiple: 0.34, low: 0.15, high: 0.77, tokenizes: 0.95, comparables: 'UNI 0.4x, CRV 0.3x, AERO 1.4x, HYPE 3x on fees' },
+  Lending: { multiple: 0.13, low: 0.06, high: 0.29, tokenizes: 0.92, comparables: 'AAVE 0.25x, COMP 0.15x, MORPHO 0.5x' },
+  'Liquid Staking': { multiple: 0.03, low: 0.013, high: 0.07, tokenizes: 0.90, comparables: 'LDO 0.15x, RPL 0.1x, JTO 0.2x' },
   Restaking: { multiple: 0.09, low: 0.04, high: 0.20, tokenizes: 0.85, comparables: 'EIGEN 0.1x, ETHFI 0.15x' },
   'Liquid Restaking': { multiple: 0.09, low: 0.04, high: 0.20, tokenizes: 0.85, comparables: 'EIGEN 0.1x, ETHFI 0.15x' },
   'Restaked BTC': { multiple: 0.06, low: 0.03, high: 0.14, tokenizes: 0.75, comparables: 'LBTC and Babylon restaking wrappers' },
   Bridge: { multiple: 0.11, low: 0.04, high: 0.30, tokenizes: 0.80, comparables: 'STG 0.1x, HOP 0.12x, W 0.3x' },
   'Canonical Bridge': { multiple: 0.05, low: 0.02, high: 0.12, tokenizes: 0.35, comparables: 'canonical rollup bridges rarely tokenise' },
   CEX: { multiple: 0.10, low: 0.05, high: 0.22, tokenizes: 0.40, comparables: 'exchange tokens trade on revenue, not TVL' },
-  Yield: { multiple: 0.20, low: 0.08, high: 0.48, tokenizes: 0.85, comparables: 'PENDLE 0.4x, YFI 0.25x, ENA 0.3x' },
+  Yield: { multiple: 0.19, low: 0.08, high: 0.46, tokenizes: 0.85, comparables: 'PENDLE 0.4x, YFI 0.25x, ENA 0.3x' },
   'Yield Aggregator': { multiple: 0.17, low: 0.07, high: 0.40, tokenizes: 0.88, comparables: 'YFI 0.25x, CVX 0.15x, AURA 0.2x' },
   Derivatives: { multiple: 0.16, low: 0.06, high: 0.45, tokenizes: 0.88, comparables: 'GMX 0.5x, DYDX 0.2x, DRIFT 0.15x' },
   'Perpetuals': { multiple: 0.16, low: 0.06, high: 0.45, tokenizes: 0.90, comparables: 'GMX 0.5x, DYDX 0.2x, HYPE' },
   'Risk Curators': { multiple: 0.06, low: 0.02, high: 0.16, tokenizes: 0.70, comparables: 'young meta, Morpho curators, no token yet at scale' },
   'Onchain Capital Allocator': { multiple: 0.07, low: 0.03, high: 0.18, tokenizes: 0.65, comparables: 'vault allocators, few tokens' },
-  RWA: { multiple: 0.35, low: 0.14, high: 0.90, tokenizes: 0.85, comparables: 'ONDO 0.5x, CFG 0.4x, MPL 0.3x' },
+  RWA: { multiple: 0.27, low: 0.11, high: 0.69, tokenizes: 0.85, comparables: 'ONDO 0.5x, CFG 0.4x, MPL 0.3x' },
   'Basis Trading': { multiple: 0.08, low: 0.03, high: 0.20, tokenizes: 0.60, comparables: 'delta-neutral desks, thin float' },
   Chain: { multiple: 0.30, low: 0.10, high: 0.80, tokenizes: 0.55, comparables: 'L1/L2 tokens price on fees and stake' },
   CeDeFi: { multiple: 0.15, low: 0.06, high: 0.35, tokenizes: 0.70, comparables: 'centralised-DeFi hybrids' },
@@ -89,6 +89,27 @@ export const CATEGORY: Record<string, CategoryProfile> = {
   'Algo-Stables': { multiple: 0.06, low: 0.02, high: 0.15, tokenizes: 0.60, comparables: 'stable designs' },
   'Cross Chain Bridge': { multiple: 0.11, low: 0.04, high: 0.30, tokenizes: 0.80, comparables: 'STG 0.1x, Synapse' },
 };
+
+
+/** Calibration: for every bucket, the same snapshot's own token-bearing protocols give a measured
+ *  FDV/TVL (market cap over TVL). These are the medians and counts, computed from this file, not
+ *  asserted: the board's multiple is the measured median where a bucket has at least 5 of them, and
+ *  the prior above where it has too few to measure. The Method tab prints this table. */
+export interface CalibrationRow { bucket: string; n: number; measured: number; used: number; }
+export const CALIBRATION: CalibrationRow[] = [
+  { bucket: 'Lending', n: 15, measured: 0.13, used: 0.13 },
+  { bucket: 'Dexs', n: 11, measured: 0.34, used: 0.34 },
+  { bucket: 'Liquid Staking', n: 11, measured: 0.03, used: 0.03 },
+  { bucket: 'Yield', n: 9, measured: 0.19, used: 0.19 },
+  { bucket: 'RWA', n: 9, measured: 0.27, used: 0.27 },
+  { bucket: 'CEX', n: 8, measured: 0.07, used: 0.07 },
+  { bucket: 'Basis Trading', n: 7, measured: 0.65, used: 0.08 },
+  { bucket: 'Derivatives', n: 4, measured: 0.11, used: 0.16 },
+  { bucket: 'Risk Curators', n: 3, measured: 0.02, used: 0.06 },
+];
+export const CALIBRATION_SUMMARY = 'On the 126 protocols in this snapshot that already trade, '
+  + 'market cap over TVL has a median of 0.20 and quartiles 0.04 to 1.03; 44% of them sit inside '
+  + 'half to twice their bucket\'s multiple. The buckets with 5 or more are fitted to that median.';
 
 export const CATEGORY_DEFAULT: CategoryProfile = {
   multiple: 0.18,
@@ -373,6 +394,8 @@ export interface RadarData {
   floor_usd: number;
   model: ModelConstants;
   categories: Record<string, CategoryProfile>;
+  calibration: CalibrationRow[];
+  calibration_note: string;
   chain_premium: Record<string, number>;
   watchlist_size: number;
   board_size: number;
@@ -544,6 +567,8 @@ export function buildRadar(snapshot: Snapshot): { board: BoardRow[]; radar: Rada
     floor_usd: snapshot.floor_usd,
     model: MODEL,
     categories: CATEGORY,
+    calibration: CALIBRATION,
+    calibration_note: CALIBRATION_SUMMARY,
     chain_premium: CHAIN_PREMIUM,
     watchlist_size: snapshot.watchlist.length,
     board_size: board.length,

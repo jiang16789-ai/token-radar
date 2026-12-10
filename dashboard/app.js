@@ -509,6 +509,26 @@
       ', momentum ' + D.model.readiness_weights.momentum + ', size ' + D.model.readiness_weights.size;
     p.appendChild(f);
 
+    var cal = el('div', 'cmp');
+    cal.appendChild(el('h4', null, 'Calibration against this snapshot'));
+    cal.appendChild(el('p', null, D.calibration_note));
+    var ct = el('table', 'mini');
+    var cth = el('tr');
+    ['Bucket', 'n', 'measured', 'used'].forEach(function (h3, i) { cth.appendChild(el('th', i > 0 ? 'r' : null, h3)); });
+    var cthead = el('thead'); cthead.appendChild(cth); ct.appendChild(cthead);
+    var ctb = el('tbody');
+    D.calibration.forEach(function (c) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, c.bucket));
+      tr.appendChild(el('td', 'n', String(c.n)));
+      tr.appendChild(el('td', 'n', c.measured.toFixed(2) + '\u00d7'));
+      tr.appendChild(el('td', 'n', c.used.toFixed(2) + '\u00d7'));
+      ctb.appendChild(tr);
+    });
+    ct.appendChild(ctb);
+    cal.appendChild(ct);
+    p.appendChild(cal);
+
     var g = el('div', 'mgrid');
 
     // category table
