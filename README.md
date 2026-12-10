@@ -1,9 +1,13 @@
 # Token Radar
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/jiang16789-ai/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/jiang16789-ai/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 Ranks every protocol in the sealed DefiLlama snapshot that **records no token** by what its token
 would be worth at launch, and gives each one a farm plan.
 
-Entry for make.fun's `token-radar-01`.
+Entry for make.fun's [`token-radar-01`](https://make.fun/bounty/token-radar-01).
 
 ## Run
 
