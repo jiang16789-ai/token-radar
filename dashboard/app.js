@@ -15,6 +15,7 @@
     category: 'all',
     chain: 'all',
     minTvl: 0,
+    maxAge: 0,
     sort: 'rank',
     dir: 1,
     sel: 0
@@ -174,6 +175,15 @@
       tv.value = String(S.minTvl);
       tv.addEventListener('change', function () { S.minTvl = Number(tv.value); render(false); });
       b.appendChild(tv);
+
+      var ag = el('select');
+      ag.setAttribute('aria-label', 'Age');
+      [['0', 'Any age'], ['90', 'Listed ≤ 90d'], ['365', 'Listed ≤ 1y']].forEach(function (o) {
+        ag.appendChild(new Option(o[1], o[0]));
+      });
+      ag.value = String(S.maxAge);
+      ag.addEventListener('change', function () { S.maxAge = Number(ag.value); render(false); });
+      b.appendChild(ag);
     }
     var reset = el('button', 'tab', 'Reset');
     reset.type = 'button';
@@ -191,6 +201,7 @@
       if (S.category !== 'all' && r.category !== S.category) return false;
       if (S.chain !== 'all' && (r.chains || []).indexOf(S.chain) < 0) return false;
       if (S.minTvl > 0 && r.tvl_usd < S.minTvl) return false;
+      if (S.maxAge > 0 && (r.age_days === null || r.age_days > S.maxAge)) return false;
       if (q && (r.name + ' ' + (r.category || '') + ' ' + (r.chains || []).join(' ')).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
@@ -235,6 +246,49 @@
       d.appendChild(cell);
     }
     return d;
+  }
+
+  // ---------------------------------------------------------------- early strip
+  // The owner's ask was to find launches EARLY: a value ranking alone surfaces the biggest protocol,
+  // not the freshest one. This strip is the freshness view — listed within 90 days, best first.
+  function earlyStrip() {
+    var fresh = D.rows.filter(function (r) { return r.age_days !== null && r.age_days <= 90; });
+    if (!fresh.length) return null;
+    fresh.sort(function (a, b) {
+      return (b.readiness - a.readiness) || (b.implied_value_usd - a.implied_value_usd);
+    });
+    var w = el('div', 'early');
+    var head = el('div', 'ehead');
+    head.appendChild(el('span', 'etitle', 'Launched early'));
+    head.appendChild(el('span', 'hint', fresh.length + ' protocols listed in the last 90 days, best first · the radar\'s job is to be here before the token is'));
+    w.appendChild(head);
+    var cards = el('div', 'ecards');
+    fresh.slice(0, 5).forEach(function (r) {
+      var c = el('button', 'ecard');
+      c.type = 'button';
+      c.addEventListener('click', function () {
+        S.sel = D.rows.indexOf(r);
+        S.category = 'all'; S.chain = 'all'; S.minTvl = 0; S.maxAge = 0; S.q = '';
+        S.tab = 'board';
+        render();
+      });
+      var top = el('div', 'et');
+      top.appendChild(el('span', 'en', r.name));
+      top.appendChild(el('span', 'ea', age(r.age_days)));
+      c.appendChild(top);
+      var mid = el('div', 'em');
+      mid.appendChild(el('span', 'dim2', r.bucket));
+      c.appendChild(mid);
+      var bot = el('div', 'eb');
+      var v = el('span', 'num', usd(r.implied_value_usd));
+      v.style.fontWeight = '600';
+      bot.appendChild(v);
+      bot.appendChild(readinessCell(r));
+      c.appendChild(bot);
+      cards.appendChild(c);
+    });
+    w.appendChild(cards);
+    return w;
   }
 
   // ---------------------------------------------------------------- board
@@ -572,6 +626,8 @@
     f.appendChild(kpis());
     f.appendChild(bar());
     if (S.tab === 'board') {
+      var strip = earlyStrip();
+      if (strip) f.appendChild(strip);
       var rows = filtered();
       var g = el('div', 'grid');
       g.appendChild(boardPanel(rows));

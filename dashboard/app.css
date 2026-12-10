@@ -71,6 +71,23 @@ select:focus-visible, input:focus-visible, .tab:focus-visible, tr.row:focus-visi
 .phead h2 { font-size: 12.5px; font-weight: 600; margin: 0; letter-spacing: 0.01em; }
 .phead .hint { font-size: 11px; color: var(--dim2); }
 
+/* ---------------------------------------------------------------- early strip */
+.early { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 9px 12px 10px; margin-bottom: 12px; }
+.ehead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.etitle { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--mint); }
+.ecards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.ecard { text-align: left; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px;
+  padding: 7px 9px 8px; cursor: pointer; font: inherit; color: inherit; }
+.ecard:hover { border-color: var(--line2); background: #171d29; }
+.ecard:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
+.ecard .et { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.ecard .en { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ecard .ea { font-family: var(--mono); font-size: 10px; color: var(--amber); white-space: nowrap; }
+.ecard .em { font-size: 10.5px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ecard .eb { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
+.ecard .eb .num { font-size: 12px; }
+
 /* ---------------------------------------------------------------- table */
 table { width: 100%; border-collapse: collapse; }
 thead th { position: sticky; top: 0; z-index: 2; background: var(--panel); text-align: left;
